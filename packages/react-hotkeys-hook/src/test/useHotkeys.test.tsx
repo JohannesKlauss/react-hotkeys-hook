@@ -1582,6 +1582,38 @@ test('should not prevent default behavior for sequence hotkeys when preventDefau
   expect(falseEvent.defaultPrevented).toBe(false)
 })
 
+test('should not trigger sequence hotkeys while the enabled function returns false', async () => {
+  const user = userEvent.setup()
+  const callback = vi.fn()
+  let isEnabled = false
+
+  renderHook(() => useHotkeys('g>p', callback, { enabled: () => isEnabled }))
+
+  await user.keyboard('gp')
+  expect(callback).not.toHaveBeenCalled()
+
+  isEnabled = true
+
+  await user.keyboard('gp')
+  expect(callback).toHaveBeenCalledTimes(1)
+})
+
+test('should not trigger sequence hotkeys when ignoreEventWhen returns true', async () => {
+  const user = userEvent.setup()
+  const callback = vi.fn()
+  let isIgnored = true
+
+  renderHook(() => useHotkeys('g>p', callback, { ignoreEventWhen: () => isIgnored }))
+
+  await user.keyboard('gp')
+  expect(callback).not.toHaveBeenCalled()
+
+  isIgnored = false
+
+  await user.keyboard('gp')
+  expect(callback).toHaveBeenCalledTimes(1)
+})
+
 test('should call preventDefault option function with hotkey and keyboard event', async () => {
   const user = userEvent.setup()
   const preventDefault = vi.fn()
