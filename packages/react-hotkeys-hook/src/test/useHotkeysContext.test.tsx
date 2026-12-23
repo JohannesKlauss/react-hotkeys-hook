@@ -97,3 +97,32 @@ test('should return hotkey with correct description and metadata', () => {
   expect(result.current.hotkeys[0].description).toEqual('Copy text')
   expect(result.current.hotkeys[0].metadata).toEqual({ category: 'editing', priority: 'high' })
 })
+
+test('should keep the hotkey of a mounted component when an identical one unmounts', () => {
+  const Binding = () => {
+    useHotkeys('a', () => null, { description: 'Open' })
+    return null
+  }
+
+  let bindings = [1, 2]
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <HotkeysProvider>
+      {bindings.map((id) => (
+        <Binding key={id} />
+      ))}
+      {children}
+    </HotkeysProvider>
+  )
+
+  const { result, rerender } = renderHook(useHotkeysContext, { wrapper })
+  expect(result.current.hotkeys).toHaveLength(2)
+
+  bindings = [1]
+  rerender()
+  expect(result.current.hotkeys).toHaveLength(1)
+  expect(result.current.hotkeys[0].description).toEqual('Open')
+
+  bindings = []
+  rerender()
+  expect(result.current.hotkeys).toHaveLength(0)
+})
