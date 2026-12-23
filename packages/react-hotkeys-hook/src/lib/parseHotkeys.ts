@@ -10,6 +10,7 @@ export function isMacOS(): boolean {
 const mappedKeys: Record<string, string> = {
   esc: 'escape',
   return: 'enter',
+  del: 'delete',
   left: 'arrowleft',
   right: 'arrowright',
   up: 'arrowup',

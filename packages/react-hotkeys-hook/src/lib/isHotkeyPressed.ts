@@ -54,7 +54,7 @@ export function isReadonlyArray(value: unknown): value is readonly unknown[] {
 export function isHotkeyPressed(key: string | readonly string[], delimiter = ','): boolean {
   const hotkeyArray = isReadonlyArray(key) ? key : key.split(delimiter)
 
-  return hotkeyArray.every((hotkey) => currentlyPressedKeys.has(hotkey.trim().toLowerCase()))
+  return hotkeyArray.every((hotkey) => currentlyPressedKeys.has(mapCode(hotkey.toLowerCase())))
 }
 
 export function pushToCurrentlyPressedKeys(key: string | string[]): void {
