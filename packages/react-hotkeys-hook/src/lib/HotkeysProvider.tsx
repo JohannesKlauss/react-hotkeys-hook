@@ -66,7 +66,7 @@ export const HotkeysProvider = ({ initiallyActiveScopes = ['*'], children }: Pro
 
   const removeBoundHotkey = useCallback((hotkey: Hotkey) => {
     setBoundHotkeys((prev) => {
-      const index = prev.findIndex((h) => deepEqual(h, hotkey))
+      const index = prev.map((h) => deepEqual(h, hotkey)).lastIndexOf(true)
       return prev.filter((_, i) => i !== index)
     })
   }, [])

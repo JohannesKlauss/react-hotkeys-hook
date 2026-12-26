@@ -99,28 +99,27 @@ test('should return hotkey with correct description and metadata', () => {
 })
 
 test('should keep the hotkey of a mounted component when an identical one unmounts', () => {
-  const Binding = () => {
-    useHotkeys('a', () => null, { description: 'Open' })
+  const Binding = ({ hotkey }: { hotkey: string }) => {
+    useHotkeys(hotkey, () => null, { description: 'Open' })
     return null
   }
 
-  let bindings = [1, 2]
+  let bindings = ['a', 'b', 'a']
   const wrapper = ({ children }: { children: ReactNode }) => (
     <HotkeysProvider>
-      {bindings.map((id) => (
-        <Binding key={id} />
+      {bindings.map((hotkey, index) => (
+        <Binding key={index} hotkey={hotkey} />
       ))}
       {children}
     </HotkeysProvider>
   )
 
   const { result, rerender } = renderHook(useHotkeysContext, { wrapper })
-  expect(result.current.hotkeys).toHaveLength(2)
+  expect(result.current.hotkeys.map(({ hotkey }) => hotkey)).toEqual(['a', 'b', 'a'])
 
-  bindings = [1]
+  bindings = ['a', 'b']
   rerender()
-  expect(result.current.hotkeys).toHaveLength(1)
-  expect(result.current.hotkeys[0].description).toEqual('Open')
+  expect(result.current.hotkeys.map(({ hotkey }) => hotkey)).toEqual(['a', 'b'])
 
   bindings = []
   rerender()
