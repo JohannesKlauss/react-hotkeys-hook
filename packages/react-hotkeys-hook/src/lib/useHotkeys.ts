@@ -72,6 +72,9 @@ export default function useHotkeys<T extends HTMLElement>(
   }
 
   const memoisedOptions = useDeepEqualMemo(getSerializableOptions(_options))
+  // AbortSignal has no enumerable own properties, so deep comparison cannot distinguish signals.
+  const listenerOptions = _options?.eventListenerOptions
+  const signal = typeof listenerOptions === 'object' ? listenerOptions.signal : undefined
 
   // Keep function callbacks in refs so they're always up-to-date without causing effect re-registration.
   const enabledRef = useRef(_options?.enabled)
@@ -246,7 +249,7 @@ export default function useHotkeys<T extends HTMLElement>(
       recordedKeys = []
       sequenceTimer.forEach((timer) => clearTimeout(timer))
     }
-  }, [ref, memoisedOptions, activeScopes, _keys])
+  }, [ref, memoisedOptions, activeScopes, _keys, signal])
 
   return setRef
 }
