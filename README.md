@@ -209,7 +209,7 @@ function App() {
 
 > **Note:** Wrap your components in a `HotkeysProvider` to access active scopes and registered hotkeys. Outside a provider, the hook returns empty arrays and no-op functions.
 
-### `isHotkeyPressed(keys: string | string[], splitKey?: string = ',')`
+### `isHotkeyPressed(keys: string | string[], delimiter?: string = ',')`
 
 This function allows us to check if the user is currently pressing down a key.
 
@@ -222,7 +222,7 @@ isHotkeyPressed('esc') // Returns true if Escape key is pressed down.
 You can also check for multiple keys at the same time:
 
 ```ts
-isHotkeyPressed(['esc', 'ctrl+s']) // Returns true if Escape or Ctrl+S are pressed down.
+isHotkeyPressed(['ctrl', 's']) // Returns true if Ctrl and S are both pressed down.
 ```
 
 ## Support

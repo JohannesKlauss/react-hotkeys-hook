@@ -25,6 +25,26 @@ test('should return true if hotkey is currently pressed down', async () => {
   expect(isHotkeyPressed('a')).toBe(true)
 })
 
+test('should resolve the same key names as useHotkeys', async () => {
+  const user = userEvent.setup()
+
+  await user.keyboard('{Escape>}{ArrowLeft>}{Enter>}{Delete>}')
+
+  expect(isHotkeyPressed('esc')).toBe(true)
+  expect(isHotkeyPressed('escape')).toBe(true)
+  expect(isHotkeyPressed('left')).toBe(true)
+  expect(isHotkeyPressed('ArrowLeft')).toBe(true)
+  expect(isHotkeyPressed('return')).toBe(true)
+  expect(isHotkeyPressed('del')).toBe(true)
+  expect(isHotkeyPressed([' Esc', 'Left'])).toBe(true)
+  expect(isHotkeyPressed('esc, right')).toBe(false)
+
+  await user.keyboard('{/Escape}{/ArrowLeft}{/Enter}{/Delete}')
+
+  expect(isHotkeyPressed('esc')).toBe(false)
+  expect(isHotkeyPressed('left')).toBe(false)
+})
+
 test('should return false if hotkey is not pressed down', async () => {
   const user = userEvent.setup()
 

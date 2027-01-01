@@ -1618,6 +1618,7 @@ test('Should listen to space key', async () => {
 test.each([
   ['esc', 'Escape'],
   ['return', 'Enter'],
+  ['del', 'Delete'],
   ['left', 'ArrowLeft'],
   ['up', 'ArrowUp'],
   ['right', 'ArrowRight'],

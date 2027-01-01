@@ -156,7 +156,7 @@ array as your third parameter:
 
 `useHotkeys('ctrl+k', () => console.log(counter + 1), [counter])`
 
-### `isHotkeyPressed(keys: string | string[], splitKey?: string = ',')`
+### `isHotkeyPressed(keys: string | string[], delimiter?: string = ',')`
 
 This function allows us to check if the user is currently pressing down a key.
 
@@ -169,7 +169,7 @@ isHotkeyPressed('esc') // Returns true if Escape key is pressed down.
 You can also check for multiple keys at the same time:
 
 ```ts
-isHotkeyPressed(['esc', 'ctrl+s']) // Returns true if Escape or Ctrl+S are pressed down.
+isHotkeyPressed(['ctrl', 's']) // Returns true if Ctrl and S are both pressed down.
 ```
 
 ## Support
